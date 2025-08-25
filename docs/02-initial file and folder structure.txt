@@ -1,0 +1,48 @@
+dynamic_pricing_env/               # Root project folder
+│
+├── requirements.txt               # Your dependencies
+├── setup.py                       # (Optional) to make it pip-installable
+├── README.md                      # Project documentation
+├── .gitignore                     # Git ignore file (if using Git)
+│
+├── dynamic_pricing_env/           # Main package source code
+│   ├── __init__.py
+│   │
+│   ├── envs/                      # Environments
+│   │   ├── __init__.py
+│   │   ├── pricing_env.py         # Core Gymnasium-compatible env
+│   │   ├── bandit_env.py          # Simplified MAB version
+│   │   ├── multi_agent_env.py     # (Optional, PettingZoo multi-agent)
+│   │
+│   ├── demand_models/             # Demand curve simulations
+│   │   ├── __init__.py
+│   │   ├── linear_demand.py
+│   │   ├── logit_demand.py
+│   │   ├── seasonal_demand.py
+│   │
+│   ├── utils/                     # Helper functions
+│   │   ├── __init__.py
+│   │   ├── plotting.py            # Regret/revenue plots
+│   │   ├── data_utils.py          # Save/load experiment results
+│   │
+│   └── config/                    # Configurations for experiments
+│       ├── __init__.py
+│       ├── default.yaml           # Default parameters (Hydra/OmegaConf)
+│       ├── bandit.yaml
+│       ├── rl.yaml
+│
+├── experiments/                   # Scripts for running tests
+│   ├── run_bandits.py             # ε-greedy, UCB, Thompson Sampling
+│   ├── run_rllib.py               # PPO/DQN using Ray RLlib
+│   ├── run_sb3.py                 # Stable-Baselines3 agents
+│   └── run_multi_agent.py         # Multi-agent competitor pricing
+│
+├── notebooks/                     # Jupyter notebooks for exploration
+│   ├── 01_test_env.ipynb
+│   ├── 02_bandit_baselines.ipynb
+│   └── 03_rllib_training.ipynb
+│
+└── tests/                         # Unit tests (pytest)
+    ├── test_env.py
+    ├── test_demand_models.py
+    └── test_utils.py

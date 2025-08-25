@@ -1,0 +1,10 @@
+gymnasium
+pettingzoo
+numpy
+scipy
+ray[rllib]
+mabwiser
+pandas
+matplotlib
+pytest
+wandb

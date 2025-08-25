@@ -1,0 +1,27 @@
+# Define the path to your project
+$path = "C:\ME\DynaPrice"
+
+# Define the directories to exclude
+$excludeDirs = @("env", ".git", "migrations")
+
+# Function to print the directory tree
+function Get-DirectoryTree {
+    param (
+        [string]$Path,
+        [string]$Prefix = ""
+    )
+
+    $items = Get-ChildItem -Path $Path | Where-Object { $excludeDirs -notcontains $_.Name }
+    foreach ($item in $items) {
+        if ($item.PSIsContainer) {
+            Write-Output "$Prefix|-- $($item.Name)"
+            Get-DirectoryTree -Path $item.FullName -Prefix "$Prefix|   "
+        } else {
+            Write-Output "$Prefix|-- $($item.Name)"
+        }
+    }
+}
+
+# Print the root directory
+Write-Output (Split-Path -Leaf $path)
+Get-DirectoryTree -Path $path
